@@ -81,7 +81,7 @@ rest is paid in OXLY, and `maxOxlyFee` caps that. `0n` means OXG only.
 if (await trader.relay.available()) {
   const order = await trader.relay.placeOrder(
     { market: 'BTCB/USDT', side: 'buy', price: '60000', amount: '0.001' },
-    { maxOxlyFee: 0n },
+    { maxOxlyFee: 25n * 10n ** 18n },   // at most 25 OXLY
   );
   await trader.relay.cancelOrder(order);
 }
