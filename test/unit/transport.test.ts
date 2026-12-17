@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { WebSocketServer, type WebSocket as Socket } from 'ws';
+import { WebSocket as NodeWebSocket, WebSocketServer, type WebSocket as Socket } from 'ws';
 import { afterEach, describe, expect, it } from 'vitest';
 import { OxlyClient, OxlyStream, NETWORKS, type NetworkConfig } from '../../src/index.js';
 
@@ -95,7 +95,7 @@ describe('stream', () => {
 		cleanup.push(() => { s.clients.forEach((c) => c.terminate()); s.close(); });
 		return { s, got, urls, url: `ws://127.0.0.1:${(s.address() as AddressInfo).port}/ws` };
 	}
-	const open = (url: string, o = {}) => { const st = new OxlyStream({ url, ...o }); cleanup.push(() => st.close()); return st; };
+	const open = (url: string, o = {}) => { const st = new OxlyStream({ url, WebSocket: globalThis.WebSocket ?? NodeWebSocket, ...o }); cleanup.push(() => st.close()); return st; };
 
 	it('delivers data, shares one subscription, unsubscribes once', async () => {
 		const { got, url, urls } = await server((ws, m) => { if (m.method === 'SUBSCRIBE') ws.send(JSON.stringify({ stream: 'BNBUSDT@trade', data: { p: '1' } })); });

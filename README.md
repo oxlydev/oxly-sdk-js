@@ -13,7 +13,6 @@ Works in Node.js 20+ and in the browser, with ES modules and CommonJS. Also avai
 npm install @oxly/sdk
 npm install viem              # to trade on BSC and Arbitrum
 npm install @solana/web3.js   # to trade on Solana
-npm install ws                # streams on Node.js 20 (22 and browsers have WebSocket built in)
 ```
 
 ## Read the market
@@ -115,6 +114,14 @@ stream.close();
 ```
 
 The stream reconnects by itself and subscribes again.
+
+Browsers and Node.js 22+ have WebSocket built in. On Node.js 20, install `ws` and hand it over:
+
+```ts
+import { WebSocket } from 'ws';
+
+const stream = oxly.stream({ WebSocket });
+```
 
 ## Networks
 
