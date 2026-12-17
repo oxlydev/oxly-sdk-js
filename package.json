@@ -1,0 +1,56 @@
+{
+  "name": "@oxly/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for Oxly, the on-chain order book exchange on BNB Smart Chain, Arbitrum and Solana.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/oxlydev/oxly-sdk-js.git" },
+  "homepage": "https://github.com/oxlydev/oxly-sdk-js#readme",
+  "bugs": "https://github.com/oxlydev/oxly-sdk-js/issues",
+  "keywords": ["oxly", "dex", "orderbook", "bsc", "arbitrum", "solana", "trading"],
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" } },
+    "./evm": { "import": { "types": "./dist/evm.d.ts", "default": "./dist/evm.js" }, "require": { "types": "./dist/evm.d.cts", "default": "./dist/evm.cjs" } },
+    "./solana": { "import": { "types": "./dist/solana.d.ts", "default": "./dist/solana.js" }, "require": { "types": "./dist/solana.d.cts", "default": "./dist/solana.cjs" } },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": { "*": { "evm": ["./dist/evm.d.ts"], "solana": ["./dist/solana.d.ts"] } },
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run test/unit",
+    "test:live": "vitest run test/live",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.0",
+    "@noble/hashes": "^1.8.0",
+    "buffer": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@solana/web3.js": "^1.95.0",
+    "viem": "^2.21.0",
+    "ws": "^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@solana/web3.js": { "optional": true },
+    "viem": { "optional": true },
+    "ws": { "optional": true }
+  },
+  "devDependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.0",
+    "tsup": "^8.3.0",
+    "typescript": "~5.9.0",
+    "viem": "^2.21.0",
+    "vitest": "^3.0.0",
+    "ws": "^8.18.0"
+  }
+}
